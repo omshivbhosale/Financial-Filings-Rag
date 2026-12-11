@@ -4,7 +4,7 @@ A chatbot that answers questions about the latest annual reports (10-K filings) 
 
 **🔗 Live demo:** [financial-filings-omshivbhosale.streamlit.app](https://financial-filings-omshivbhosale.streamlit.app/)
 
-<img width="720" height="288" alt="image" src="https://github.com/user-attachments/assets/5d6485d0-80da-401d-8ae7-ae1e9277cb2d" />
+<img width="800" height="640" alt="image" src="https://github.com/user-attachments/assets/708cc945-626d-4ecc-b39a-18fe6b2c2297" />
 
 
 | | Baseline (embedding search, 5 chunks) | Hybrid search + reranker, 5 chunks | **Hybrid search + reranker, 10 chunks** |
