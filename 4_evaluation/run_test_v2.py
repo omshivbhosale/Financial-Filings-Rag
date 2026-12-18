@@ -17,6 +17,7 @@ import argparse
 import json
 import re
 import sys
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -31,6 +32,10 @@ ANSWERS_FILE = EVAL_DIR / "passages_answers.csv"
 RETRIEVAL_FILE = EVAL_DIR / "passages_retrieval.csv"
 SUMMARY_FILE = EVAL_DIR / "passages_summary.json"
 SYSTEMS = {"passages": ("hybrid_rerank", 10)}
+
+# Groq list price in US dollars per million tokens (input, output) for gpt-oss-120b, December 2026.
+# Check https://groq.com/pricing before quoting the cost: it changed on December 1.
+PRICE = (0.33, 0.71)
 
 # Same wording as the judge in evaluation.ipynb, so scores are graded the same way
 JUDGE_SYSTEM = (
@@ -75,7 +80,7 @@ def score_retrieval(test, retriever):
 
 
 def score_answers(test, retriever):
-    from rag_pipeline import NOT_FOUND, generate_answer, load_llm
+    from rag_pipeline import NOT_FOUND, generate_answer_with_usage, load_llm
 
     answer_llm, judge_llm = load_llm(), load_llm("openai/gpt-oss-20b")
     rows = pd.read_csv(ANSWERS_FILE).to_dict("records") if ANSWERS_FILE.exists() else []
@@ -85,8 +90,10 @@ def score_answers(test, retriever):
         for row in test.to_dict("records"):
             if (system, row["question"]) in done:
                 continue
+            start = time.perf_counter()
             sources = retriever.get_chunks(retriever.search(row["question"], k=k, method=method))
-            answer = generate_answer(answer_llm, row["question"], sources)
+            search_seconds = round(time.perf_counter() - start, 3)
+            answer, usage = generate_answer_with_usage(answer_llm, row["question"], sources)
             refused = NOT_FOUND.lower().rstrip(".") in answer.lower()
             if row["type"] == "out_of_scope" or refused:
                 correct = refused and row["type"] == "out_of_scope"
@@ -98,10 +105,23 @@ def score_answers(test, retriever):
                     print("  judge gave no verdict, skipped; run again to retry:", row["question"])
                     continue
             rows.append({"system": system, **row, "chatbot_answer": answer, "refused": refused,
-                         "correct": correct, "sources": [s["chunk_id"] for s in sources]})
+                         "correct": correct, "sources": [s["chunk_id"] for s in sources],
+                         "search_seconds": search_seconds, **usage})
             pd.DataFrame(rows).to_csv(ANSWERS_FILE, index=False)
             print(f"{len(rows):3d}/{total} {system:8s} correct={correct}  {row['question']}")
     return pd.DataFrame(rows)
+
+
+def cost_and_speed(answers):
+    """Average cost and time per question, from the questions where they were recorded."""
+    if "input_tokens" not in answers or answers["input_tokens"].isna().all():
+        return None
+    a = answers.dropna(subset=["input_tokens"])
+    cost = (a["input_tokens"] * PRICE[0] + a["output_tokens"] * PRICE[1]) / 1e6
+    seconds = a["search_seconds"] + a["llm_seconds"]
+    return {"questions": len(a), "input_tokens": round(a["input_tokens"].mean()),
+            "output_tokens": round(a["output_tokens"].mean()), "cost_usd_per_1000_questions": round(cost.mean() * 1000, 2),
+            "median_seconds": round(seconds.median(), 2), "p95_seconds": round(seconds.quantile(0.95), 2)}
 
 
 def summarize(test, retrieval, answers=None):
@@ -118,6 +138,7 @@ def summarize(test, retrieval, answers=None):
                 "wrongly_refused": round(group.loc[in_scope, "refused"].astype(bool).mean(), 3) if in_scope.any() else None,
                 "out_of_scope_refused": round(ok[~in_scope].mean(), 3) if (~in_scope).any() else None,
                 "accuracy_by_category": ok.groupby(group["category"]).mean().round(3).to_dict(),
+                "cost_and_speed": cost_and_speed(group),
             }
     SUMMARY_FILE.write_text(json.dumps(summary, indent=2))
     return summary

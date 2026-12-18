@@ -188,10 +188,19 @@ def format_context(chunks):
     return "\n\n".join(f"{header(c)}\n{c['text']}" for c in chunks)
 
 
+def generate_answer_with_usage(llm, question, chunks):
+    """Answer from the retrieved chunks only. Also returns the tokens used and Groq's own processing time
+    (which leaves out any waiting for the free tier's rate limit)."""
+    reply = (PROMPT | llm).invoke({"context": format_context(chunks), "question": question})
+    usage = reply.response_metadata.get("token_usage", {})
+    answer = reply.content.replace("【", "[").replace("】", "]")   # unify citation brackets
+    return answer, {"input_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens"),
+                    "llm_seconds": usage.get("total_time")}
+
+
 def generate_answer(llm, question, chunks):
     """Ask the LLM to answer from the retrieved chunks only."""
-    reply = (PROMPT | llm).invoke({"context": format_context(chunks), "question": question})
-    return reply.content.replace("【", "[").replace("】", "]")   # unify citation brackets
+    return generate_answer_with_usage(llm, question, chunks)[0]
 
 
 def ask(retriever, llm, question, k=10, method="hybrid_rerank"):
