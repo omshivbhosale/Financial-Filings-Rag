@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: search-models-v1
+
+      # Search runs with the real embedding and reranker models; the LLM is not called, so no API key is needed
+      - name: Run tests
+        run: python -m pytest -q

@@ -1,5 +1,7 @@
 # Financial Filings RAG
 
+[![tests](https://github.com/omshivbhosale/Financial-Filings-Rag/actions/workflows/tests.yml/badge.svg)](https://github.com/omshivbhosale/Financial-Filings-Rag/actions/workflows/tests.yml)
+
 A chatbot that answers questions about the latest annual reports (10-K filings) of **Apple, Microsoft, NVIDIA, Tesla and Amazon**, citing the exact part of the report each answer comes from, and an evaluation that measures how often it is right.
 
 **🔗 Live demo:** [financial-filings-omshivbhosale.streamlit.app](https://financial-filings-omshivbhosale.streamlit.app/)
@@ -92,6 +94,15 @@ The app opens at http://localhost:8501. To rebuild everything from the SEC, run 
 
 **Groq free tier:** about 8,000 tokens per minute (roughly 2 answers per minute with 10 chunks). The evaluation saves its results to CSV files, so re-running it doesn't call the API again.
 
+## Tests
+
+```bash
+pip install pytest
+pytest
+```
+
+They check question handling, the prompt, the data files and the accuracy figures above, then run the real search models on the test set: the build fails if the right chunk is in the top 10 for fewer than 88% of questions. GitHub Actions runs them on every push.
+
 ## Data
 
 Annual reports from the [SEC EDGAR](https://www.sec.gov/edgar) database (public domain), downloaded within the SEC's [fair access](https://www.sec.gov/os/accessing-edgar-data) limits:
@@ -103,3 +114,7 @@ Annual reports from the [SEC EDGAR](https://www.sec.gov/edgar) database (public 
 | NVIDIA | January 25, 2026 |
 | Tesla | December 31, 2025 |
 | Amazon | December 31, 2025 |
+
+## License
+
+The code is under the [MIT License](LICENSE).
