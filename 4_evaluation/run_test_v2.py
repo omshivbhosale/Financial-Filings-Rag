@@ -1,4 +1,7 @@
-"""Score the chatbot on test_set_v2.csv: 72 questions that were NOT used to design the system.
+"""Score the passage search on test_set_v2.csv (72 questions) or, with --fresh, test_set_v3.csv (30).
+
+test_set_v2.csv showed that tables were hard to find, which led to passages.py. Because those questions
+shaped the fix, the unbiased score is the one from --fresh.
 
 The original eval_set.csv (33 questions) was used to choose the search method, the number of chunks
 and the synonyms, so it works as a development set. This set is the independent check.
@@ -23,10 +26,11 @@ EVAL_DIR = ROOT / "4_evaluation"
 sys.path.insert(0, str(ROOT / "3_rag"))
 
 TEST_FILE = EVAL_DIR / "test_set_v2.csv"
-ANSWERS_FILE = EVAL_DIR / "test_v2_answers.csv"
-RETRIEVAL_FILE = EVAL_DIR / "test_v2_retrieval.csv"
-SUMMARY_FILE = EVAL_DIR / "test_v2_summary.json"
-SYSTEMS = {"baseline": ("vector", 5), "final": ("hybrid_rerank", 10)}
+# Own files for the passage search, so earlier results (test_v2_*.csv) are kept for comparison
+ANSWERS_FILE = EVAL_DIR / "passages_answers.csv"
+RETRIEVAL_FILE = EVAL_DIR / "passages_retrieval.csv"
+SUMMARY_FILE = EVAL_DIR / "passages_summary.json"
+SYSTEMS = {"passages": ("hybrid_rerank", 10)}
 
 # Same wording as the judge in evaluation.ipynb, so scores are graded the same way
 JUDGE_SYSTEM = (
@@ -122,7 +126,14 @@ def summarize(test, retrieval, answers=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--retrieval-only", action="store_true", help="skip the Groq part")
+    parser.add_argument("--fresh", action="store_true",
+                        help="use test_set_v3.csv: 30 new questions, to run ONCE when the search is final")
     args = parser.parse_args()
+    if args.fresh:
+        global TEST_FILE, ANSWERS_FILE, RETRIEVAL_FILE, SUMMARY_FILE
+        TEST_FILE = EVAL_DIR / "test_set_v3.csv"
+        ANSWERS_FILE, RETRIEVAL_FILE, SUMMARY_FILE = (
+            EVAL_DIR / f"fresh_{name}" for name in ("answers.csv", "retrieval.csv", "summary.json"))
 
     from rag_pipeline import Retriever
 

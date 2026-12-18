@@ -1,0 +1,31 @@
+question,answer,ticker,source_chunk,type,origin,category
+What were Apple's iPad net sales in fiscal 2026?,"$27,929 million",AAPL,AAPL_139,in_scope,ai_drafted,segment
+What were Apple's net sales in Japan in fiscal 2025?,"$28,703 million",AAPL,AAPL_137,in_scope,ai_drafted,prior_year
+"What was Apple's total shareholders' equity as of September 26, 2026?","$112,093 million",AAPL,AAPL_155,in_scope,ai_drafted,balance_sheet
+"How much did Apple owe in accounts payable as of September 26, 2026?","$82,252 million",AAPL,AAPL_155,in_scope,ai_drafted,balance_sheet
+What was Apple's share-based compensation expense in fiscal 2026?,"$13,789 million",AAPL,AAPL_159,in_scope,ai_drafted,cash_flow
+What was Amazon's goodwill at the end of 2025?,"$23,273 million",AMZN,AMZN_155,in_scope,ai_drafted,balance_sheet
+What was the operating income of Amazon's International segment in 2025?,"$4,750 million",AMZN,AMZN_126,in_scope,ai_drafted,segment
+How much did Amazon earn from third-party seller services in 2025?,"$172,162 million",AMZN,AMZN_250,in_scope,ai_drafted,segment
+What was Amazon's total stockholders' equity at the end of 2024?,"$285,970 million",AMZN,AMZN_155,in_scope,ai_drafted,prior_year
+How much did Amazon spend on purchases of property and equipment in 2025?,"$131,819 million",AMZN,AMZN_151,in_scope,ai_drafted,cash_flow
+"What was Microsoft's goodwill as of June 30, 2026?","$119,651 million",MSFT,MSFT_226,in_scope,ai_drafted,balance_sheet
+What were Microsoft's sales and marketing expenses in fiscal year 2026?,"$26,710 million",MSFT,MSFT_224,in_scope,ai_drafted,headline
+What was the revenue of Microsoft's Productivity and Business Processes segment in fiscal year 2025?,"$120,810 million",MSFT,MSFT_186,in_scope,ai_drafted,prior_year
+"How much cash and cash equivalents did Microsoft hold as of June 30, 2026?","$20,935 million",MSFT,MSFT_226,in_scope,ai_drafted,balance_sheet
+How much land does Microsoft own at its corporate headquarters?,approximately 520 acres,MSFT,MSFT_166,in_scope,ai_drafted,text_fact
+What was NVIDIA's automotive revenue in fiscal year 2026?,"$2,349 million",NVDA,NVDA_311,in_scope,ai_drafted,segment
+What was NVIDIA's Professional Visualization revenue in fiscal year 2025?,"$1,878 million",NVDA,NVDA_311,in_scope,ai_drafted,prior_year
+"What were NVIDIA's total liabilities as of January 25, 2026?","$49,510 million",NVDA,NVDA_232,in_scope,ai_drafted,balance_sheet
+How much did NVIDIA pay in cash dividends in fiscal year 2026?,$974 million,NVDA,NVDA_164,in_scope,ai_drafted,text_fact
+In what month and year was NVIDIA incorporated in California?,April 1993,NVDA,NVDA_16,in_scope,ai_drafted,text_fact
+What was Tesla's gross profit in 2025?,"$17,094 million",TSLA,TSLA_236,in_scope,ai_drafted,headline
+What was the gross margin of Tesla's energy generation and storage segment in 2025?,29.8%,TSLA,TSLA_197,in_scope,ai_drafted,segment
+"What was Tesla's accounts payable as of December 31, 2025?","$13,371 million",TSLA,TSLA_233,in_scope,ai_drafted,balance_sheet
+"How much did Tesla have in short-term investments as of December 31, 2025?","$27,546 million",TSLA,TSLA_233,in_scope,ai_drafted,balance_sheet
+"What was Tesla's selling, general and administrative expense in 2024?","$5,150 million",TSLA,TSLA_236,in_scope,ai_drafted,prior_year
+How many Macs did Apple sell in fiscal 2026?,I couldn't find that in the reports.,,,out_of_scope,ai_drafted,out_of_scope
+How many packages did Amazon deliver in 2025?,I couldn't find that in the reports.,,,out_of_scope,ai_drafted,out_of_scope
+What was Oracle's total revenue in 2025?,I couldn't find that in the reports.,,,out_of_scope,ai_drafted,out_of_scope
+What will NVIDIA's revenue be in fiscal year 2030?,I couldn't find that in the reports.,,,out_of_scope,ai_drafted,out_of_scope
+What is the population of Japan?,I couldn't find that in the reports.,,,out_of_scope,ai_drafted,out_of_scope
